@@ -28,6 +28,7 @@ jobs:
           print('PNG display assets verified')
           PY
       - run: node --check docs/assets/lab.js
+      - run: node --check docs/assets/editorial.js
       - run: node docs/assets/models.test.cjs
       - run: |
           python - <<'PY'
@@ -54,6 +55,8 @@ jobs:
         if: always()
         with:
           name: website-browser-previews
-          path: website-*.png
+          path: |
+            website-*.png
+            homepage-*.png
           retention-days: 14
           if-no-files-found: warn

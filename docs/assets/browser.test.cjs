@@ -3,7 +3,7 @@ const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
 const http=require('node:http'),fs=require('node:fs'),path=require('node:path');
 const root=path.resolve(__dirname,'..');
-const mime={'.html':'text/html','.js':'application/javascript','.css':'text/css','.png':'image/png'};
+const mime={'.html':'text/html','.js':'application/javascript','.css':'text/css','.png':'image/png','.webp':'image/webp'};
 async function run(){
   const server=http.createServer((req,res)=>{
     const url=new URL(req.url,'http://localhost');
@@ -20,6 +20,10 @@ async function run(){
       const errors=[];page.on('pageerror',e=>errors.push(e.message));
       await page.goto('http://127.0.0.1:'+server.address().port+'/',{waitUntil:'load'});
       const isFaint=await page.locator('#motion').count()===1;
+      assert.ok(await page.locator('.hero-panel canvas').count()>0);
+      assert.ok(await page.evaluate(async()=>{const im=new Image();im.src='figures/editorial-hero.webp';await im.decode();return im.naturalWidth>0;}),'reference artwork decodes');
+      if(!isFaint){const a=await page.locator('#surface-mean').textContent();await page.locator('#surface-section').evaluate(el=>{el.value='.75';el.dispatchEvent(new Event('input',{bubbles:true}));});assert.notEqual(await page.locator('#surface-mean').textContent(),a);}
+      await page.screenshot({path:'homepage-'+width+'.png',animations:'disabled'});
       const field=isFaint?'#trial-v':'#lambda';
       const metric=isFaint?'#drift-metric':'#airy';
       const before=await page.locator(metric).textContent();
