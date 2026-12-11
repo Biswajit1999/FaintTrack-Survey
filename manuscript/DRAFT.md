@@ -48,3 +48,6 @@ The corrected cadence experiment succeeded ([run 48734634014](https://github.com
 | 8 | 8 | 1.000 |
 
 This measures recovery of artificial Gaussian motion on one registered real background, not detector-level survey completeness. The same eight locations are reused across amplitudes; nominal binomial intervals are descriptive and neglect dependence. The zero-injection matches are local control matches, not a global false-alarm rate. Candidate tracks remain unreviewed. Machine-readable evidence: results/ztf_image_pilot.json. The run artifact retains acquisition checksums and figures. The earlier failed experiment is preserved for audit.
+
+## Candidate disposition and negative result
+Inspection of the actual run 48734634014 artifact found all four candidate trajectories at a minimum edge distance of 4 px. All remain near a persistent positive/negative corner residual. The maximum real score (112.3804) was exceeded by two of three time-permuted maxima (112.3988,113.9052,105.2870). A retrospective 10-pixel edge quality screen rejects all four from promotion. No discovery is claimed. This is an important negative result, not calibrated false-alarm inference. See docs/CANDIDATE_AUDIT.md and results/ztf_candidate_review.csv.

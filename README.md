@@ -1,51 +1,89 @@
 # FaintTrack Survey
-Research lead: Biswajit Jana (proposed attribution; review and approve before publication).
-AI-assisted initial implementation. No discovery claimed.
-## Purpose
-Search time-resolved astronomical difference images for faint moving Solar System objects using a transparent shift-and-stack matched filter. Start with known-object recovery, then blind injection/recovery, then independent observations. A moving-source candidate is not a dwarf planet.
-## Run
-Python 3.10+. From this directory:
+
+![FaintTrack Survey — archival astronomy and motion detection](docs/figures/cover.svg)
+
+**Research lead: Biswajit Jana** · Computational astrophysics · Public observational data · AI-assisted development and drafting.
+
+FaintTrack is a reproducible research framework for finding and vetting faint moving Solar System sources in time-resolved astronomical difference images. It is not an automated discovery announcement service. A bright score, unrecognized source or unmatched candidate does not establish a new object.
+
+[![Scientific verification](https://github.com/Biswajit1999/FaintTrack-Survey/actions/workflows/tests.yml/badge.svg)](https://github.com/Biswajit1999/FaintTrack-Survey/actions/workflows/tests.yml)
+
+## Scientific questions
+- Can coherent motion alignment recover a signal below the single-frame detection threshold?
+- How do real subtraction artifacts, masks, cadence and trial-grid mismatch affect false candidates?
+- Can uncertainty-aware selection and independent controls make the search more reliable than uncalibrated ranking?
+- Can the method recover known objects and reproduce performance on independent fields?
+
+## Verified evidence (2026-12-11)
+| Experiment | Observed result | Evidence level |
+|---|---|---|
+| ZTF metadata query | 152 exposure records, 22.0165 d | Actual archive metadata |
+| Difference-image pilot | Four images; 126.58 min; 99% common finite pixels | Actual observational cutouts |
+| Registered-background injection | 5/8 at peak amplitude 2; 8/8 at 4 and 8 | Exploratory injection |
+| Initial blind search | Four high-score tracks, all near one corner | Candidate audit rejects promotion |
+| Verified expanded suite | 16/16 tests | Computational |
+| Confirmed new astronomical object | None | Not established |
+
+[Machine-readable image pilot](results/ztf_image_pilot.json) · [Candidate audit](docs/CANDIDATE_AUDIT.md) · [Actual image run](https://github.com/Biswajit1999/FaintTrack-Survey/actions/runs/48734634014)
+
+## Core mathematical model
+Short-baseline motion:
+$$x_i=x_0+v_x(t_i-t_0),\qquad y_i=y_0+v_y(t_i-t_0).$$
+
+Under a known PSF and independent calibrated pixel noise, the conditional matched-filter flux is
+$$\hat F=\frac{\sum p_{ij}d_{ij}/v_{ij}}{\sum p_{ij}^2/v_{ij}},\qquad \sigma_F=(\sum p_{ij}^2/v_{ij})^{-1/2}.$$
+The current search uses robustly normalized interpolated coadds and Gaussian filtering instead of this formal likelihood. Scores are rankings, not calibrated Gaussian significance. Read the [mathematical foundations](docs/MATHEMATICAL_FOUNDATIONS.md) for derivations, velocity-grid design, covariance, astrometry and statistical limitations.
+
+## Pipeline architecture
+![Workflow](docs/figures/workflow.svg)
+
+| Module | Responsibility |
+|---|---|
+| ztf_archive.py | Bounded public metadata query and provenance |
+| real_image_pilot.py | Time-spaced same-detector difference cutouts, WCS, injections |
+| fainttrack.py | FITS ingest, coherent stacking, grid search, positional match |
+| photometry.py | Conditional PSF flux estimation and Wilson intervals |
+| candidate_audit.py | Conservative trajectory edge gate and permutation diagnostics |
+| known_object.py | Targeted known-asteroid diagnostic with offset controls |
+| benchmark.py | Synthetic completeness smoke test |
+
+## Installation and reproduction
+Python 3.10+. Clone the repository, create a virtual environment and install dependencies.
+
+    git clone https://github.com/Biswajit1999/FaintTrack-Survey.git
+    cd FaintTrack-Survey
     python -m venv .venv
+
+Activate with source .venv/bin/activate (Linux/macOS) or .venv\Scripts\Activate.ps1 (Windows PowerShell).
+
     python -m pip install -r requirements.txt
     python -m unittest discover -s tests -v
     python fainttrack.py demo --out runs/demo
+    python benchmark.py
+    python real_image_pilot.py --out runs/real_images
+    python candidate_audit.py runs/real_images --out runs/candidate_audit
+    python known_object.py --out runs/known_object
+
+Network experiments depend on public archive availability. For local data:
     python fainttrack.py ingest manifest.csv --out runs/real.npz
     python fainttrack.py search runs/real.npz --out runs/real --vmax 4 --step 0.5
     python fainttrack.py match runs/real/candidates.csv ephemerides.csv --out runs/real/matches.csv
-Activate the virtual environment before installing. On Linux/macOS: source .venv/bin/activate; Windows PowerShell: .venv\Scripts\Activate.ps1.
-## Data contract
-manifest.csv columns: path,mjd,source_url. Use local, background-subtracted DIFFERENCE FITS images with celestial WCS and a common photometric scale, same band, similar PSF, accurate UTC mid-exposure MJD, and a single small overlapping sky region. Select a science extension using --hdu. Source URL is provenance, not fetched automatically. Do not substitute raw images. Input mask/variance extensions are not yet ingested; NaNs are respected. Restrict to small cutouts, approximately 128–256 pixels. Reprojection introduces correlations; scores are ranking statistics, not calibrated significances. Default grid in reference pixels/day, not arcsec/hour.
-## Archive starting points
-IRSA ZTF: https://irsa.ipac.caltech.edu/Missions/ztf.html
-NOIRLab Astro Data Archive: https://astroarchive.noirlab.edu/
-Minor Planet Center: https://minorplanetcenter.net/
-JPL Horizons: https://ssd.jpl.nasa.gov/horizons/
-Use archive metadata to select same-filter exposures over a short interval; download difference images if available. Confirm archive rights, masks, WCS, time standard and flux units. No live archive retrieval or catalog match has been run.
-## Matching
-ephemerides.csv columns: object_id,ra_deg,dec_deg,mjd (predicted topocentric coordinates at the reference epoch and relevant observatory). Match radius defaults to 3 arcsec; account for ephemeris and astrometric uncertainty, and compare predicted motion manually. A missing match is not evidence of novelty. No orbit fit is implemented.
-## Outputs
-candidates.csv, diagnostics.png, summary.json. Synthetic demo truth is recorded separately. All outputs are unreviewed. Search reports a finite permutation control, not a false-alarm probability. No automatic MPC submission.
 
-## Scientific documentation
+Manifest columns: path,mjd,source_url. Use actual same-band difference FITS cutouts with verified UTC mid-exposure times, WCS, masks and flux scale. Input masks and calibrated per-pixel variances are not automatically ingested. Ephemerides columns: object_id,ra_deg,dec_deg,mjd; positional matches alone are insufficient. Rate grid is reference pixels/day, not arcsec/hour. Reprojection introduces covariance. Output data and raw downloads belong in ignored runs/ directories.
 
-![Architecture](docs/figures/workflow.svg)
+## Research documentation
+| Document | Scope |
+|---|---|
+| [Mathematical foundations](docs/MATHEMATICAL_FOUNDATIONS.md) | Derivations, worked examples, statistical gates |
+| [Research protocol](docs/RESEARCH_PROTOCOL.md) | Hypotheses, comparisons, validation ladder |
+| [Data guide](docs/DATA_GUIDE.md) | Archive product selection |
+| [Archive pilot](docs/ARCHIVE_PILOT.md) | Metadata and cadence |
+| [Image validation](docs/IMAGE_VALIDATION.md) | Real difference images and recovery |
+| [Candidate audit](docs/CANDIDATE_AUDIT.md) | Edge structure and rejection decisions |
+| [Known-object diagnostic](docs/KNOWN_OBJECT.md) | Predeclared positive control |
+| [Architecture](docs/ARCHITECTURE.md) | Data flow and failure modes |
+| [Reproducibility](docs/REPRODUCIBILITY.md) | Integrity, uncertainty, provenance |
+| [Manuscript](manuscript/DRAFT.md) | Preliminary evidence-based draft |
 
-- [Research protocol](docs/RESEARCH_PROTOCOL.md)
-- [Data selection and acquisition guide](docs/DATA_GUIDE.md)
-- [Analysis architecture](docs/ARCHITECTURE.md)
-- [Research integrity and reproducibility](docs/REPRODUCIBILITY.md)
-- [Targeted PSF photometry](photometry.py): conditional flux estimation and Wilson confidence intervals.
-
-Run `python benchmark.py` for the synthetic completeness smoke test. The repository does not contain a confirmed object discovery or a survey-calibrated false-positive rate.
-
-## Public-data pilot
-
-[ZTF archive metadata and cadence pilot](docs/ARCHIVE_PILOT.md). This stage verifies metadata access, not detection or discovery.
-
-## Independent measurement checks
-
-[Image-level validation protocol](docs/IMAGE_VALIDATION.md): real difference cutouts and exploratory injection/recovery, with explicit discovery gates.
-
-## Research manuscript and benchmark
-
-[Predeclared known-object experiment](docs/KNOWN_OBJECT.md) and [preliminary manuscript draft](manuscript/DRAFT.md). Verified evidence only; not a submitted paper.
+## Sources and limitations
+IRSA ZTF: https://irsa.ipac.caltech.edu/Missions/ztf.html ; NOIRLab: https://astroarchive.noirlab.edu/ ; MPC: https://minorplanetcenter.net/ ; JPL Horizons: https://ssd.jpl.nasa.gov/horizons/ . Known-object recovery, independent fields, mask-aware calibration and orbit determination remain necessary. No discovery or publication claim. Preserve unsuccessful results and comply with archive data terms. Citation metadata is provided for review in CITATION.cff.
