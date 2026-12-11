@@ -51,13 +51,20 @@ def run(out):
     raw=read_bounded(query,5_000_000); table_path=out/"most.tbl"; table_path.write_bytes(raw)
     table=Table.read(table_path,format="ascii.ipac")
     names={c.lower():c for c in table.colnames}
-    required=("mjd_obs","ra_obs","dec_obs","filefracday","field","ccdid","qid","filtercode","imgtypecode")
-    if not set(required)<=set(names): raise ValueError("MOST schema mismatch: "+",".join(table.colnames))
+    identity=("filefracday","field","ccdid","qid","filtercode","imgtypecode")
+    if not set(identity)<=set(names): raise ValueError("MOST product schema mismatch: "+",".join(table.colnames))
+    if {"mjd_obs","ra_obs","dec_obs"}<=set(names):
+        epoch,ra_key,dec_key,offset="mjd_obs","ra_obs","dec_obs",0
+    elif {"obsjd","ra_obj","dec_obj"}<=set(names):
+        epoch,ra_key,dec_key,offset="obsjd","ra_obj","dec_obj",2400000.5
+    else: raise ValueError("MOST coordinate schema mismatch: "+",".join(table.colnames))
     eligible=[]
     for row in table:
         try:
-            r={k:row[names[k]] for k in required}
-            pid,url=product(r); ra,dec,t=map(float,[r["ra_obs"],r["dec_obs"],r["mjd_obs"]])
+            r={k:row[names[k]] for k in identity}
+            pid,url=product(r)
+            ra,dec,t=map(float,[row[names[ra_key]],row[names[dec_key]],row[names[epoch]]])
+            t-=offset
             if np.isfinite([ra,dec,t]).all() and 0<=ra<360 and -90<=dec<=90:
                 eligible.append((t,pid,url,ra,dec))
         except (ValueError,TypeError,KeyError): continue
@@ -71,7 +78,7 @@ def run(out):
     results=[]; panels=[]
     for t,pid,url,ra,dec in selected:
         cut=url+"?"+urlencode({"center":f"{ra:.8f},{dec:.8f}","size":"70arcsec","gzip":"false"})
-        rec={"mjd":t,"id":pid,"ra_pred_deg":ra,"dec_pred_deg":dec,"url":cut}
+        rec={"epoch_mjd_reported":t,"id":pid,"ra_pred_deg":ra,"dec_pred_deg":dec,"url":cut}
         try:
             buf=read_bounded(cut,12_000_000); (out/(pid+".fits")).write_bytes(buf)
             a,w=read_cutout(buf); x,y=w.world_to_pixel_values(ra,dec)
@@ -87,9 +94,9 @@ def run(out):
     scored=[r for r in results if r["status"]=="SCORED"]
     count=sum(r["target_score"]>=5 and r["target_score"]>max(r["control_scores"]) for r in scored)
     report={"evidence":"TARGETED_KNOWN_OBJECT_EXPLORATORY","object":"438973 Masci","query":query,
-        "metadata_sha256":hashlib.sha256(raw).hexdigest(),"metadata_rows":len(table),
+        "metadata_sha256":hashlib.sha256(raw).hexdigest(),"metadata_rows":len(table),"coordinate_columns":[ra_key,dec_key],"epoch_column":epoch,
         "selected_nights":len(selected),"scored_nights":len(scored),"target_exceeds_5_and_all_controls":count,
-        "epochs":results,"warning":"IRSA predicted positions used to select images; no independent orbit solution. Scores are robust rankings, not sigma probabilities; difference masks and flux calibration not incorporated. A positive diagnostic needs visual review."}
+        "epochs":results,"warning":"IRSA predicted positions used to select images; no independent orbit solution. Reported epoch is not independently verified as mid-exposure; no precision astrometry. Scores are robust rankings, not sigma probabilities; difference masks and flux calibration not incorporated. A positive diagnostic needs visual review."}
     (out/"known_object.json").write_text(json.dumps(report,indent=2,allow_nan=False))
     print("KNOWN_OBJECT_RESULT "+json.dumps({k:v for k,v in report.items() if k!="epochs"},allow_nan=False))
     if panels:

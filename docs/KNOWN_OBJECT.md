@@ -7,3 +7,6 @@ Request a 70 arcsec difference-image cutout at each predicted position, no scien
     python known_object.py --out runs/known_object
 
 This provides a reproducible positive-control experiment; the asteroid is already known, and cannot count as a discovery.
+
+### Live schema observation
+The first MOST response used ra_obj, dec_obj and obsjd. The revised parser accepts this schema and converts JD to MJD without an unverified half-exposure correction. Predictions are evaluated only as supplied by MOST; independent topocentric ephemerides and verified exposure midpoints remain necessary for astrometric interpretation. See run 48734222983 for the preserved parser failure.
