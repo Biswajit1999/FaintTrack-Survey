@@ -44,10 +44,10 @@ def score_image(a,x,y):
     t=peak(x,y); controls=[peak(x+dx,y+dy) for dx,dy in OFFSETS]
     if t is None or any(k is None for k in controls): raise ValueError("target or control lacks support")
     return t,controls,s
-def run(out):
+def run(out, object_name="Masci", start="2018 03 17", end="2018 12 31", vmag_range=None):
     out=Path(out); out.mkdir(parents=True,exist_ok=True)
-    query=MOST+"?"+urlencode({"catalog":"ztf","input_type":"name_input","obj_name":"Masci",
-        "obs_begin":"2018 03 17","obs_end":"2018 12 31","output_mode":"Brief"})
+    query=MOST+"?"+urlencode({"catalog":"ztf","input_type":"name_input","obj_name":object_name,
+        "obs_begin":start,"obs_end":end,"output_mode":"Brief"})
     raw=read_bounded(query,5_000_000); table_path=out/"most.tbl"; table_path.write_bytes(raw)
     table=Table.read(table_path,format="ascii.ipac")
     names={c.lower():c for c in table.colnames}
@@ -58,6 +58,8 @@ def run(out):
     elif {"obsjd","ra_obj","dec_obj"}<=set(names):
         epoch,ra_key,dec_key,offset="obsjd","ra_obj","dec_obj",2400000.5
     else: raise ValueError("MOST coordinate schema mismatch: "+",".join(table.colnames))
+    if vmag_range is not None and "vmag" not in names:
+        raise ValueError("Magnitude-filtered run requires MOST vmag column")
     eligible=[]
     for row in table:
         try:
@@ -65,20 +67,23 @@ def run(out):
             pid,url=product(r)
             ra,dec,t=map(float,[row[names[ra_key]],row[names[dec_key]],row[names[epoch]]])
             t-=offset
+            mag=float(row[names["vmag"]]) if "vmag" in names else None
+            if mag is not None and not np.isfinite(mag): mag=None
+            if vmag_range is not None and (mag is None or not vmag_range[0]<=mag<=vmag_range[1]): continue
             if np.isfinite([ra,dec,t]).all() and 0<=ra<360 and -90<=dec<=90:
-                eligible.append((t,pid,url,ra,dec))
+                eligible.append((t,pid,url,ra,dec,mag))
         except (ValueError,TypeError,KeyError): continue
     eligible.sort(); seen=set(); selected=[]
-    for t,pid,url,ra,dec in eligible:
+    for t,pid,url,ra,dec,mag in eligible:
         # One exposure per UTC day; deterministic before examining any pixels.
         day=int(np.floor(t))
         if day in seen: continue
-        seen.add(day); selected.append((t,pid,url,ra,dec))
+        seen.add(day); selected.append((t,pid,url,ra,dec,mag))
         if len(selected)==8: break
     results=[]; panels=[]
-    for t,pid,url,ra,dec in selected:
+    for t,pid,url,ra,dec,mag in selected:
         cut=url+"?"+urlencode({"center":f"{ra:.8f},{dec:.8f}","size":"70arcsec","gzip":"false"})
-        rec={"epoch_mjd_reported":t,"id":pid,"ra_pred_deg":ra,"dec_pred_deg":dec,"url":cut}
+        rec={"epoch_mjd_reported":t,"id":pid,"ra_pred_deg":ra,"dec_pred_deg":dec,"predicted_vmag":mag,"url":cut}
         try:
             buf=read_bounded(cut,12_000_000); (out/(pid+".fits")).write_bytes(buf)
             a,w=read_cutout(buf); x,y=w.world_to_pixel_values(ra,dec)
@@ -93,7 +98,7 @@ def run(out):
         results.append(rec)
     scored=[r for r in results if r["status"]=="SCORED"]
     count=sum(r["target_score"]>=5 and r["target_score"]>max(r["control_scores"]) for r in scored)
-    report={"evidence":"TARGETED_KNOWN_OBJECT_EXPLORATORY","object":"438973 Masci","query":query,
+    report={"evidence":"TARGETED_KNOWN_OBJECT_EXPLORATORY","object":object_name,"predicted_vmag_range":vmag_range,"query":query,
         "metadata_sha256":hashlib.sha256(raw).hexdigest(),"metadata_rows":len(table),"coordinate_columns":[ra_key,dec_key],"epoch_column":epoch,
         "selected_nights":len(selected),"scored_nights":len(scored),"target_exceeds_5_and_all_controls":count,
         "epochs":results,"warning":"IRSA predicted positions used to select images; no independent orbit solution. Reported epoch is not independently verified as mid-exposure; no precision astrometry. Scores are robust rankings, not sigma probabilities; difference masks and flux calibration not incorporated. A positive diagnostic needs visual review."}
@@ -113,4 +118,6 @@ def run(out):
         fig.savefig(out/"known_object.png",dpi=160); plt.close(fig)
     if len(scored)<3: raise RuntimeError("Fewer than three scoreable nights; inspect known_object.json")
 if __name__=="__main__":
-    p=argparse.ArgumentParser(); p.add_argument("--out",default="runs/known_object"); a=p.parse_args(); run(a.out)
+    p=argparse.ArgumentParser(); p.add_argument("--out",default="runs/known_object")
+    p.add_argument("--object",default="Masci");p.add_argument("--start",default="2018 03 17");p.add_argument("--end",default="2018 12 31");p.add_argument("--vmag",nargs=2,type=float)
+    a=p.parse_args(); run(a.out,a.object,a.start,a.end,a.vmag)

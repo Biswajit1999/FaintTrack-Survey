@@ -87,3 +87,6 @@ Manifest columns: path,mjd,source_url. Use actual same-band difference FITS cuto
 
 ## Sources and limitations
 IRSA ZTF: https://irsa.ipac.caltech.edu/Missions/ztf.html ; NOIRLab: https://astroarchive.noirlab.edu/ ; MPC: https://minorplanetcenter.net/ ; JPL Horizons: https://ssd.jpl.nasa.gov/horizons/ . Known-object recovery, independent fields, mask-aware calibration and orbit determination remain necessary. No discovery or publication claim. Preserve unsuccessful results and comply with archive data terms. Citation metadata is provided for review in CITATION.cff.
+
+### Known-object diagnostic outcome
+Eight Masci observations were scored; **0/8 met the detection criterion**. The predicted V magnitudes were 22.76–23.16. [Verified run](https://github.com/Biswajit1999/FaintTrack-Survey/actions/runs/48734872215) · [Per-night results](results/masci_known_object.csv). A separately predeclared brighter-control experiment is provided in [known-object protocol](docs/KNOWN_OBJECT.md).

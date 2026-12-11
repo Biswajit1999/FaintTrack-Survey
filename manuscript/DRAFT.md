@@ -51,3 +51,6 @@ This measures recovery of artificial Gaussian motion on one registered real back
 
 ## Candidate disposition and negative result
 Inspection of the actual run 48734634014 artifact found all four candidate trajectories at a minimum edge distance of 4 px. All remain near a persistent positive/negative corner residual. The maximum real score (112.3804) was exceeded by two of three time-permuted maxima (112.3988,113.9052,105.2870). A retrospective 10-pixel edge quality screen rejects all four from promotion. No discovery is claimed. This is an important negative result, not calibrated false-alarm inference. See docs/CANDIDATE_AUDIT.md and results/ztf_candidate_review.csv.
+
+## Known-object diagnostic: negative recovery result
+The second attempt of run 48734872215 returned 34 metadata rows; eight distinct dates were scored, with zero passing the predeclared criterion. Predicted V magnitude ranged from 22.76 to 23.16 and the maximum target score was 2.4294. This is a negative result, not a successful positive-control recovery. The separate brighter-target design is motivated by predicted apparent brightness and keeps the criterion unchanged. See results/masci_known_object.csv and .json.

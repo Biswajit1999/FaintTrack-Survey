@@ -1,0 +1,16 @@
+{
+  "run_id": 48734872215,
+  "attempt": 2,
+  "artifact_id": 16496692513,
+  "object": "438973 Masci",
+  "metadata_rows": 34,
+  "selected_nights": 8,
+  "scored_nights": 8,
+  "passes": 0,
+  "predicted_vmag_range": [
+    22.76,
+    23.16
+  ],
+  "metadata_sha256": "a40b236be5fd9dfc756fc3d7bb7d719c0965988c606a32270a4917bf9082ecf7",
+  "warning": "Archive-predicted V magnitude, not measured ZTF magnitude. The pipeline did not recover the known object under the predeclared criterion."
+}

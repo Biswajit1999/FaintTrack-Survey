@@ -10,3 +10,8 @@ This provides a reproducible positive-control experiment; the asteroid is alread
 
 ### Live schema observation
 The first MOST response used ra_obj, dec_obj and obsjd. The revised parser accepts this schema and converts JD to MJD without an unverified half-exposure correction. Predictions are evaluated only as supplied by MOST; independent topocentric ephemerides and verified exposure midpoints remain necessary for astrometric interpretation. See run 48734222983 for the preserved parser failure.
+
+## Executed Masci result and brighter-control design
+The second attempt of [run 48734872215](https://github.com/Biswajit1999/FaintTrack-Survey/actions/runs/48734872215) succeeded in retrieving and scoring eight images, but none exceeded the predeclared criterion. The highest target score was 2.4294. Inspection of the actual MOST metadata found predicted V magnitudes 22.76–23.16. These are predicted V values, not measured ZTF magnitudes. The low apparent brightness is a plausible contributor to the non-recovery; timing, PSF, masks and calibration remain unresolved. Preserve the negative result in results/masci_known_object.csv and .json. A second, prospectively selected brighter-control experiment uses asteroid Ganymed, 2019 May 1–June 30, and predicted V magnitude 15–19, with the original score criterion and one exposure per date. No claim that this date window contains eligible observations until the archive responds.
+
+    python known_object.py --object Ganymed --start '2019 05 01' --end '2019 06 30' --vmag 15 19 --out runs/bright_control
