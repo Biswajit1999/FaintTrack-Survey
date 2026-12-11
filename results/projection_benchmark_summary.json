@@ -1,0 +1,65 @@
+{
+  "evidence": "EXPLORATORY_INJECTION_ON_ONE_REAL_FIELD",
+  "input_run": 48734634014,
+  "artifact_id": 16496099924,
+  "cube_sha256": "21b6496630b7cfd3879d28db3c7c3183b7285b4889e2399762f6e1efcb04e5db",
+  "valid_centers": 5929,
+  "velocity_trials": 48,
+  "null_maxima": {
+    "raw": 5.9952032251538885,
+    "projected": 1094.877530272276
+  },
+  "null_peak_y_x_dy_dx": {
+    "raw": [
+      70,
+      17,
+      6,
+      2
+    ],
+    "projected": [
+      26,
+      15,
+      4,
+      0
+    ]
+  },
+  "direct_dot_check": {
+    "raw": 5.9952032251538885,
+    "projected": 1094.877530272277
+  },
+  "projected_peak_patch_normalized_range": [
+    -1538.4853711123728,
+    13.179423257509361
+  ],
+  "template_norm_ratio_range": [
+    0.37718733729882137,
+    0.8096456075562106
+  ],
+  "recovery": [
+    {
+      "amplitude": 1,
+      "trials": 24,
+      "raw": 10,
+      "projected": 0
+    },
+    {
+      "amplitude": 2,
+      "trials": 24,
+      "raw": 23,
+      "projected": 0
+    },
+    {
+      "amplitude": 4,
+      "trials": 24,
+      "raw": 24,
+      "projected": 0
+    },
+    {
+      "amplitude": 8,
+      "trials": 24,
+      "raw": 24,
+      "projected": 0
+    }
+  ],
+  "warning": "One reused background; maximum un-injected score is a field-specific comparator, not a calibrated false alarm threshold. No native masks or external object validation."
+}

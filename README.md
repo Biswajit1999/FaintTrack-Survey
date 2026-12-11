@@ -93,3 +93,9 @@ Eight Masci observations were scored; **0/8 met the detection criterion**. The p
 
 ### Latest verification
 [19/19 tests passed](https://github.com/Biswajit1999/FaintTrack-Survey/actions/runs/48737375187). The Ganymed brighter-control query returned 18 metadata rows but no eligible exposure; no recovery measurement was made. [Recorded outcome](results/ganymed_control.json).
+
+## New exploratory research benchmark (2026-12-11)
+
+[FT-01 research question](docs/RESEARCH_QUESTION_FT01.md): ordinary versus stationary-projected matched filtering. On one real ZTF background, 24 injections per amplitude recovered 10,23,24,24 for the ordinary score and 0 at all amplitudes for projection; the competing projected maximum was 1094.88. This negative result motivates time-varying nuisance rejection.
+
+No originality or external-validation claim; independent confirmatory experiments are required.

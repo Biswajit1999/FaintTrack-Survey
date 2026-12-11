@@ -57,3 +57,9 @@ The second attempt of run 48734872215 returned 34 metadata rows; eight distinct 
 
 ### Brighter-control follow-up
 Run 48737375221 returned 18 metadata rows but no eligible exposures under the predeclared magnitude/selection criteria; no images were scored. This is a target-selection failure, not a measured detection fraction. The 19-test software verification completed successfully in run 48737375187. A magnitude-qualified known-object recovery remains required.
+
+## New exploratory research benchmark (2026-12-11)
+
+[FT-01 research question](../docs/RESEARCH_QUESTION_FT01.md): ordinary versus stationary-projected matched filtering. On one real ZTF background, 24 injections per amplitude recovered 10,23,24,24 for the ordinary score and 0 at all amplitudes for projection; the competing projected maximum was 1094.88. This negative result motivates time-varying nuisance rejection.
+
+No originality or external-validation claim; independent confirmatory experiments are required.
