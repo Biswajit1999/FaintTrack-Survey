@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "evidence": "REAL_REGISTERED_ZTF_DIFFERENCE_IMAGES",
+  "datasets": [
+    {
+      "key": "pilot",
+      "path": "pilot.json.gz",
+      "sha256": "bec0eb475b721fe49cbda1d5d14a96454e61a985a69806da56c1ab1b5fc129c7",
+      "shape": [
+        4,
+        100,
+        99
+      ],
+      "artifact_id": 16496099924,
+      "run_id": 48734634014
+    },
+    {
+      "key": "field728",
+      "path": "field728.json.gz",
+      "sha256": "f8c860e28e17c22ed45d69c3e28e4ec80622c38739efd2365ab4c8029805191b",
+      "shape": [
+        4,
+        100,
+        100
+      ],
+      "artifact_id": 16534931343,
+      "run_id": 48804537718
+    },
+    {
+      "key": "field770",
+      "path": "field770.json.gz",
+      "sha256": "25ad226544f587f2bf6fd392e1791118d5399020485661f16b99c6d5b0c3d1a0",
+      "shape": [
+        4,
+        100,
+        100
+      ],
+      "artifact_id": 16534931343,
+      "run_id": 48804537718
+    }
+  ],
+  "note": "Float32 copies of archived registered float64 cubes. Original WCS, times and per-FITS checksums retained in each bundle. No injected sources."
+}

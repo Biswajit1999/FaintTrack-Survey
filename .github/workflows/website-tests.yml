@@ -5,60 +5,28 @@ on:
     paths:
       - 'docs/index.html'
       - 'docs/assets/**'
+      - 'docs/data/**'
       - '.github/workflows/website-tests.yml'
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
-  models:
+  observations:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Verify raster artwork
-        run: |
-          python - <<'PY'
-          from pathlib import Path
-          for name in ('cover','workflow'):
-              assert (Path('docs/figures')/(name+'.png')).read_bytes().startswith(bytes.fromhex('89504e470d0a1a0a'))
-          for path in (Path('README.md'),Path('docs/index.html')):
-              assert '.svg' not in path.read_text(),path
-          print('PNG display assets verified')
-          PY
-      - run: node --check docs/assets/lab.js
-      - run: node --check docs/assets/editorial.js
-      - run: node --check docs/assets/polish.js
-      - run: node docs/assets/models.test.cjs
-      - run: |
-          python - <<'PY'
-          from html.parser import HTMLParser
-          from urllib.parse import urlsplit
-          from pathlib import Path
-          class Parser(HTMLParser):
-              def __init__(self): super().__init__(); self.ids=set(); self.refs=[]
-              def handle_starttag(self,tag,attrs):
-                  a=dict(attrs)
-                  if 'id' in a:
-                      assert a['id'] not in self.ids, a['id']; self.ids.add(a['id'])
-                  if tag in ('script','img','link'):
-                      v=a.get('src',a.get('href',''))
-                      if v and not v.startswith(('https:','http:','#')): self.refs.append(urlsplit(v).path)
-          p=Parser(); p.feed(Path('docs/index.html').read_text())
-          assert {'simulations','research','evidence','library'}<=p.ids
-          for r in p.refs: assert (Path('docs')/r).is_file(),r
-          print('HTML IDs and local assets verified')
-          PY
+      - run: python docs/assets/verify_observations.py
+      - run: node --check docs/assets/observations.js
       - run: npm install --no-save --no-package-lock playwright@1.56.1
       - run: npx playwright install --with-deps chromium
-      - run: node docs/assets/browser.test.cjs
+      - run: node docs/assets/observation-browser.test.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: website-browser-previews
-          path: |
-            website-*.png
-            homepage-*.png
+          name: observational-website-previews
+          path: website-*.png
           retention-days: 14
           if-no-files-found: warn
