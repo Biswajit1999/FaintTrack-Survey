@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/external-transfer.yml'
+      - 'ztf_archive.py'
 permissions:
   contents: read
 jobs:

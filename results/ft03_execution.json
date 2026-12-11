@@ -1,0 +1,238 @@
+{
+  "run_id": 48804537718,
+  "commit": "c73b1767515b65925a25e4caa57f9954bc187dd3",
+  "source": "GitHub Actions decoded job logs",
+  "records": [
+    {
+      "kind": "KNOWN_OBJECT_RESULT",
+      "data": {
+        "evidence": "TARGETED_KNOWN_OBJECT_EXPLORATORY",
+        "object": "Nemesis",
+        "predicted_vmag_range": [
+          12,
+          19
+        ],
+        "query": "https://irsa.ipac.caltech.edu/cgi-bin/MOST/nph-most?catalog=ztf&input_type=name_input&obj_name=Nemesis&obs_begin=2018+12+01&obs_end=2019+03+01&output_mode=Brief",
+        "metadata_sha256": "b5a8e87d9bca8504ba68bd58ba79cf24e56257ea558eea040dd9389bca8d6584",
+        "metadata_rows": 61,
+        "coordinate_columns": [
+          "ra_obj",
+          "dec_obj"
+        ],
+        "epoch_column": "obsjd",
+        "selected_nights": 8,
+        "scored_nights": 2,
+        "target_exceeds_5_and_all_controls": 1,
+        "warning": "IRSA predicted positions used to select images; no independent orbit solution. Reported epoch is not independently verified as mid-exposure; no precision astrometry. Scores are robust rankings, not sigma probabilities; difference masks and flux calibration not incorporated. A positive diagnostic needs visual review."
+      }
+    },
+    {
+      "kind": "FT03_FIELD",
+      "data": {
+        "split": "cal",
+        "date": "2018-11-15",
+        "field": 728,
+        "ra": 295.9018,
+        "dec": 40.8,
+        "query": "https://irsa.ipac.caltech.edu/ibe/search/ztf/products/sci?POS=295.9018%2C40.8&WHERE=obsjd+BETWEEN+2458437.50000000+AND+2458438.50000000+AND+filtercode%3D%27zr%27+AND+infobits%3D0+AND+imgtypecode%3D%27o%27&COLUMNS=filefracday%2Cfield%2Cfiltercode%2Cccdid%2Cimgtypecode%2Cqid%2Cobsjd%2Cexptime%2Cinfobits&ct=csv",
+        "metadata_sha256": "4a987f6f53916e6a1fc163dcbb8973ffa85bf7177e7573d0ef47d32bd057251e",
+        "n_rows": 148,
+        "n_windows": 105,
+        "rejected_rows": 0,
+        "status": "ACQUIRED",
+        "cube_sha256": "9682c408ea34ae6a240f95a2839600388e9e5e42c36e7f2a90c77dbef4510c0f",
+        "centers": {
+          "raw_full": 6006,
+          "raw_masked": 3196,
+          "projected_masked": 3196
+        },
+        "maxima": {
+          "raw_full": 115.63339202642099,
+          "raw_masked": 9.265638796858886,
+          "projected_masked": 9.231076361924977
+        },
+        "products": [
+          {
+            "product_id": "ztf_20181115071319_000728_zr_c10_o_q3",
+            "source_url": "https://irsa.ipac.caltech.edu/ibe/data/ztf/products/sci/2018/1115/071319/ztf_20181115071319_000728_zr_c10_o_q3_scimrefdiffimg.fits.fz?center=295.90180000%2C40.80000000&size=100arcsec&gzip=false",
+            "sha256": "4ab8523666bf71c3d2a3cc74a56ea026bcb3a57a93930151dbe8933218097489",
+            "mjd": 58437.07150461106,
+            "file": "ztf_20181115071319_000728_zr_c10_o_q3.fits"
+          },
+          {
+            "product_id": "ztf_20181115117002_000728_zr_c10_o_q3",
+            "source_url": "https://irsa.ipac.caltech.edu/ibe/data/ztf/products/sci/2018/1115/117002/ztf_20181115117002_000728_zr_c10_o_q3_scimrefdiffimg.fits.fz?center=295.90180000%2C40.80000000&size=100arcsec&gzip=false",
+            "sha256": "e22a6b45378f5ba70d106193b8c94695c5fcc69723ecf007dc77f7317965ede2",
+            "mjd": 58437.11718751118,
+            "file": "ztf_20181115117002_000728_zr_c10_o_q3.fits"
+          },
+          {
+            "product_id": "ztf_20181115162685_000728_zr_c10_o_q3",
+            "source_url": "https://irsa.ipac.caltech.edu/ibe/data/ztf/products/sci/2018/1115/162685/ztf_20181115162685_000728_zr_c10_o_q3_scimrefdiffimg.fits.fz?center=295.90180000%2C40.80000000&size=100arcsec&gzip=false",
+            "sha256": "b94ae5aec2ae3705da6e6e32af6512f10d5877cff0689e0949669a367cb40871",
+            "mjd": 58437.1628704113,
+            "file": "ztf_20181115162685_000728_zr_c10_o_q3.fits"
+          },
+          {
+            "product_id": "ztf_20181115208368_000728_zr_c10_o_q3",
+            "source_url": "https://irsa.ipac.caltech.edu/ibe/data/ztf/products/sci/2018/1115/208368/ztf_20181115208368_000728_zr_c10_o_q3_scimrefdiffimg.fits.fz?center=295.90180000%2C40.80000000&size=100arcsec&gzip=false",
+            "sha256": "67dd08bb383ce99c273cce9be4b9323e33cc9dfdace946428fcf33e693c25f9a",
+            "mjd": 58437.208553211305,
+            "file": "ztf_20181115208368_000728_zr_c10_o_q3.fits"
+          }
+        ],
+        "baseline_days": 0.13704860024154186
+      }
+    },
+    {
+      "kind": "FT03_FIELD",
+      "data": {
+        "split": "cal",
+        "date": "2018-11-19",
+        "field": 799,
+        "status": "FAILED",
+        "error": "HTTP Error 503: Service Temporarily Unavailable"
+      }
+    },
+    {
+      "kind": "FT03_FIELD",
+      "data": {
+        "split": "cal",
+        "date": "2018-12-04",
+        "field": 411,
+        "status": "FAILED",
+        "error": "HTTP Error 503: Service Temporarily Unavailable"
+      }
+    },
+    {
+      "kind": "FT03_FIELD",
+      "data": {
+        "split": "test",
+        "date": "2018-12-09",
+        "field": 770,
+        "ra": 332.3516,
+        "dec": 48,
+        "query": "https://irsa.ipac.caltech.edu/ibe/search/ztf/products/sci?POS=332.3516%2C48.0&WHERE=obsjd+BETWEEN+2458461.50000000+AND+2458462.50000000+AND+filtercode%3D%27zr%27+AND+infobits%3D0+AND+imgtypecode%3D%27o%27&COLUMNS=filefracday%2Cfield%2Cfiltercode%2Cccdid%2Cimgtypecode%2Cqid%2Cobsjd%2Cexptime%2Cinfobits&ct=csv",
+        "metadata_sha256": "9f3b1bd76d816d8882874f0b89a68682708dd5ff23e8c405f3a657a1e47eb152",
+        "n_rows": 130,
+        "n_windows": 87,
+        "rejected_rows": 0,
+        "status": "ACQUIRED",
+        "cube_sha256": "400dbc664f64dd401bef99b084d9b8e6317d9221c6a8c42946cba2b2702835bb",
+        "centers": {
+          "raw_full": 6006,
+          "raw_masked": 1736,
+          "projected_masked": 1736
+        },
+        "maxima": {
+          "raw_full": 136.59441688583715,
+          "raw_masked": 4.618699852207957,
+          "projected_masked": 5.036431349376955
+        },
+        "products": [
+          {
+            "product_id": "ztf_20181209089699_000770_zr_c10_o_q3",
+            "source_url": "https://irsa.ipac.caltech.edu/ibe/data/ztf/products/sci/2018/1209/089699/ztf_20181209089699_000770_zr_c10_o_q3_scimrefdiffimg.fits.fz?center=332.35160000%2C48.00000000&size=100arcsec&gzip=false",
+            "sha256": "f36aefdb8c64320977489b9d95eaf5597c6962acf48bbb03d6eebbace8a12c7b",
+            "mjd": 58461.09048611113,
+            "file": "ztf_20181209089699_000770_zr_c10_o_q3.fits"
+          },
+          {
+            "product_id": "ztf_20181209145938_000770_zr_c10_o_q3",
+            "source_url": "https://irsa.ipac.caltech.edu/ibe/data/ztf/products/sci/2018/1209/145938/ztf_20181209145938_000770_zr_c10_o_q3_scimrefdiffimg.fits.fz?center=332.35160000%2C48.00000000&size=100arcsec&gzip=false",
+            "sha256": "54c04fffbb7b475893f3302ad9efd7088b2fbbe06012b9d8c1b0807d39501d9f",
+            "mjd": 58461.14663191094,
+            "file": "ztf_20181209145938_000770_zr_c10_o_q3.fits"
+          },
+          {
+            "product_id": "ztf_20181209200567_000770_zr_c10_o_q3",
+            "source_url": "https://irsa.ipac.caltech.edu/ibe/data/ztf/products/sci/2018/1209/200567/ztf_20181209200567_000770_zr_c10_o_q3_scimrefdiffimg.fits.fz?center=332.35160000%2C48.00000000&size=100arcsec&gzip=false",
+            "sha256": "558fba5213f53e5f4d1f29d743c0f11ca1943464f033fcaeaff82b493efda03d",
+            "mjd": 58461.200763911016,
+            "file": "ztf_20181209200567_000770_zr_c10_o_q3.fits"
+          },
+          {
+            "product_id": "ztf_20181209255637_000770_zr_c10_o_q3",
+            "source_url": "https://irsa.ipac.caltech.edu/ibe/data/ztf/products/sci/2018/1209/255637/ztf_20181209255637_000770_zr_c10_o_q3_scimrefdiffimg.fits.fz?center=332.35160000%2C48.00000000&size=100arcsec&gzip=false",
+            "sha256": "3cf8a3364ddc90c89e2db9ed1860d92a03929ab5ccb5fbdbcf363d77102b4fbb",
+            "mjd": 58461.255833311014,
+            "file": "ztf_20181209255637_000770_zr_c10_o_q3.fits"
+          }
+        ],
+        "baseline_days": 0.16534719988703728
+      }
+    },
+    {
+      "kind": "FT03_FIELD",
+      "data": {
+        "split": "test",
+        "date": "2018-12-12",
+        "field": 308,
+        "status": "FAILED",
+        "error": "no eligible four-epoch window"
+      }
+    },
+    {
+      "kind": "FT03_FIELD",
+      "data": {
+        "split": "test",
+        "date": "2018-12-17",
+        "field": 512,
+        "status": "FAILED",
+        "error": "HTTP Error 503: Service Temporarily Unavailable"
+      }
+    },
+    {
+      "kind": "FT03_RESULT",
+      "data": {
+        "evidence": "EXTERNAL_FIELD_NIGHT_PILOT",
+        "calibration": null,
+        "summary": [
+          {
+            "amplitude": 2,
+            "method": "raw_full",
+            "trials": 0,
+            "eligible": 0,
+            "recovered": 0
+          },
+          {
+            "amplitude": 2,
+            "method": "raw_masked",
+            "trials": 0,
+            "eligible": 0,
+            "recovered": 0
+          },
+          {
+            "amplitude": 2,
+            "method": "projected_masked",
+            "trials": 0,
+            "eligible": 0,
+            "recovered": 0
+          },
+          {
+            "amplitude": 4,
+            "method": "raw_full",
+            "trials": 0,
+            "eligible": 0,
+            "recovered": 0
+          },
+          {
+            "amplitude": 4,
+            "method": "raw_masked",
+            "trials": 0,
+            "eligible": 0,
+            "recovered": 0
+          },
+          {
+            "amplitude": 4,
+            "method": "projected_masked",
+            "trials": 0,
+            "eligible": 0,
+            "recovered": 0
+          }
+        ],
+        "warning": "At most three calibration nights; rank resolution >=0.25. Real un-injected background maxima may include astrophysical sources, not labeled false alerts. No survey FAP or confirmed object. Gaussian injections in normalized registered data, not native-detector completeness; archive masks still missing."
+      }
+    }
+  ]
+}

@@ -3,6 +3,8 @@ import argparse,csv,hashlib,io,json,math,re
 from pathlib import Path
 from urllib.parse import urlencode
 from urllib.request import Request,urlopen
+from urllib.error import HTTPError, URLError
+import time
 from datetime import datetime,timezone
 BASE="https://irsa.ipac.caltech.edu/ibe/search/ztf/products/sci"
 DATA="https://irsa.ipac.caltech.edu/ibe/data/ztf/products/sci"
@@ -30,8 +32,17 @@ def normalize(row):
             "difference_url":prefix+"_scimrefdiffimg.fits.fz","mask_url":prefix+"_mskimg.fits",
             "science_url":prefix+"_sciimg.fits"}
 def read_bounded(url,max_bytes=5_000_000):
-    with urlopen(Request(url,headers={"User-Agent":"FaintTrackSurvey/0.1 research metadata"}),timeout=60) as r:
-        data=r.read(max_bytes+1)
+    for attempt in range(3):
+        try:
+            with urlopen(Request(url,headers={"User-Agent":"FaintTrackSurvey/0.1 research metadata"}),timeout=60) as r:
+                data=r.read(max_bytes+1)
+            break
+        except (HTTPError, URLError, TimeoutError) as exc:
+            if isinstance(exc, HTTPError) and exc.code not in (429, 500, 502, 503, 504):
+                raise
+            if attempt == 2:
+                raise
+            time.sleep(5 * 2**attempt)
     if len(data)>max_bytes: raise ValueError("metadata response exceeds limit")
     return data
 def parse_metadata(data):
