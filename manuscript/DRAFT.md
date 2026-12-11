@@ -1,0 +1,32 @@
+# FaintTrack: a reproducible framework for testing faint moving-source detection in archival difference images
+
+**Biswajit Jana — research lead; draft for human review.** AI-assisted development and drafting. Not submitted, not peer reviewed.
+
+## Abstract
+A reproducible moving-source search requires reliable archive access, image registration, an explicit trial-motion grid, positive controls and a measured selection function. We implement a transparent Gaussian-filtered motion-aligned stack, conditional PSF flux estimation and provenance recording. An initial public ZTF archive query returned 152 quality-filtered metadata records across 22.0165046 days, with zero rejected rows after retrieval. Ten offline verification tests passed for the archive-enabled revision. These results demonstrate archive metadata retrieval and computational verification, not an astronomical discovery. Further experiments evaluate registered difference images, injected trajectories and known-object positions; results are to be incorporated only after execution and review.
+
+## 1. Introduction
+Coherent motion stacking can reveal a signal below single-epoch detection thresholds, but interpolation, search multiplicity, reference-image artifacts and trajectory uncertainty alter the noise model. A scientifically useful pipeline must measure failures and recovery on held-out observations. The proposed contribution is an auditable workflow with quantitative comparisons at fixed empirical false-detection rates; novelty is not established.
+
+## 2. Data and provenance
+ZTF public archive metadata: single r-band science products, INFOBITS=0, object image type, fixed IRSA example coordinate (255.57691°, 12.28378°), JD interval 2458630–2458660. This field is an archive-access pilot rather than a representative sky survey. Response SHA-256: 19439b7134fec433122f4cb44c9875e68e551ef8078dc5869ccd5f4b253f68d4. Full query and retrieval timestamp are preserved in the linked run. No raw collaboration data were used.
+
+## 3. Methods
+Linear displacement on a short baseline is parameterized by x(t)=x0+vx(t-t0), y(t)=y0+vy(t-t0). Images are aligned on a common celestial WCS, robustly scaled per epoch and shifted under each trial velocity. A Gaussian filter and empirical robust scale yield a ranking statistic, not a Gaussian detection significance. Conditional native-grid PSF photometry estimates flux using inverse-variance weighting when a valid independent-noise model is provided. A separate image validation pilot injects Gaussian peaks into registered backgrounds; the injections do not model detector-level photon noise. The known asteroid Masci provides a targeted positive-control experiment rather than a blind discovery.
+
+## 4. Verified preliminary results
+| Evidence | Result | Interpretation |
+|---|---:|---|
+| Archive metadata records | 152 | exposure products, not confirmed objects |
+| Baseline | 22.0165 days | full metadata span |
+| Rejected rows | 0 | schema/quality checks, not pixel validation |
+| Offline tests | 10/10 | archive-enabled revision |
+| New astronomical objects | not established | no claim |
+
+Execution evidence: https://github.com/Biswajit1999/FaintTrack-Survey/actions/runs/48731585488 and https://github.com/Biswajit1999/FaintTrack-Survey/actions/runs/48731585498 . The manuscript should be updated from reviewed image-level validation outputs, not anticipated results.
+
+## 5. Limitations and publication gate
+Archive masks, per-epoch PSFs, photometric scale, correlated noise, trial multiplicity and independent fields must be addressed. Known-object recovery requires ephemeris and visual inspection. An unmatched candidate is not a new object; independent observations and orbit determination are necessary. A dwarf-planet designation also requires dynamical and physical evidence. No publication-ready novelty or discovery claim is made.
+
+## References and availability
+ZTF archive and program interface: https://irsa.ipac.caltech.edu/Missions/ztf.html ; https://irsa.ipac.caltech.edu/docs/program_interface/ztf_api.html . IRSA MOST: https://irsa.ipac.caltech.edu/applications/MOST/instructions.html . JPL Horizons: https://ssd.jpl.nasa.gov/horizons/ . Add a verified peer-reviewed literature review before submission. Source code and tests are versioned in this repository. Record a fixed code tag, archive products, environment and verified figures before manuscript release.

@@ -45,3 +45,7 @@ Run `python benchmark.py` for the synthetic completeness smoke test. The reposit
 ## Independent measurement checks
 
 [Image-level validation protocol](docs/IMAGE_VALIDATION.md): real difference cutouts and exploratory injection/recovery, with explicit discovery gates.
+
+## Research manuscript and benchmark
+
+[Predeclared known-object experiment](docs/KNOWN_OBJECT.md) and [preliminary manuscript draft](manuscript/DRAFT.md). Verified evidence only; not a submitted paper.
