@@ -29,6 +29,7 @@ jobs:
           PY
       - run: node --check docs/assets/lab.js
       - run: node --check docs/assets/editorial.js
+      - run: node --check docs/assets/polish.js
       - run: node docs/assets/models.test.cjs
       - run: |
           python - <<'PY'
