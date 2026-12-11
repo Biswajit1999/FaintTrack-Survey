@@ -25,3 +25,15 @@ Use archive metadata to select same-filter exposures over a short interval; down
 ephemerides.csv columns: object_id,ra_deg,dec_deg,mjd (predicted topocentric coordinates at the reference epoch and relevant observatory). Match radius defaults to 3 arcsec; account for ephemeris and astrometric uncertainty, and compare predicted motion manually. A missing match is not evidence of novelty. No orbit fit is implemented.
 ## Outputs
 candidates.csv, diagnostics.png, summary.json. Synthetic demo truth is recorded separately. All outputs are unreviewed. Search reports a finite permutation control, not a false-alarm probability. No automatic MPC submission.
+
+## Scientific documentation
+
+![Architecture](docs/figures/workflow.svg)
+
+- [Research protocol](docs/RESEARCH_PROTOCOL.md)
+- [Data selection and acquisition guide](docs/DATA_GUIDE.md)
+- [Analysis architecture](docs/ARCHITECTURE.md)
+- [Research integrity and reproducibility](docs/REPRODUCIBILITY.md)
+- [Targeted PSF photometry](photometry.py): conditional flux estimation and Wilson confidence intervals.
+
+Run `python benchmark.py` for the synthetic completeness smoke test. The repository does not contain a confirmed object discovery or a survey-calibrated false-positive rate.
