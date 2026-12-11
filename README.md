@@ -103,3 +103,7 @@ No originality or external-validation claim; independent confirmatory experiment
 ## Research database and website
 
 [SQLite database construction guide](database/README.md) · [Project website source](docs/index.html) · [About / Pages configuration](docs/ABOUT.md). The database is constructed from checksum-verified original workflow artifacts. The website requires GitHub Pages to be enabled in settings.
+
+## FT-02 — stronger exploratory comparison
+
+artifact-aware masking restores projected-filter injection recovery but does not beat the ordinary filter. See [FT-02 protocol](docs/RESEARCH_FT02.md). Same previously examined data; independent confirmation and originality assessment remain pending.

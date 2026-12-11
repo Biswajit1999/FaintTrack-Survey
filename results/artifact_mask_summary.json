@@ -1,0 +1,163 @@
+{
+  "evidence": "EXPLORATORY_FIXED_MASK_ON_ONE_REAL_FIELD",
+  "input_run": 48734634014,
+  "cube_sha256": "21b6496630b7cfd3879d28db3c7c3183b7285b4889e2399762f6e1efcb04e5db",
+  "mask_threshold_mad_units": 12,
+  "dilation_iterations": 2,
+  "full_centers": 5929,
+  "masked_centers": 5152,
+  "retained_fraction": 0.8689492325855962,
+  "null_maxima": {
+    "raw_full": 5.9952032251538885,
+    "projected_full": 1094.877530272276,
+    "raw_masked": 5.9952032251538885,
+    "projected_masked": 4.776179784787915
+  },
+  "summary": [
+    {
+      "method": "raw_full",
+      "amplitude": 1,
+      "trials": 96,
+      "eligible": 96,
+      "recovered_all": 22,
+      "common_trials": 88,
+      "common_recovered": 21
+    },
+    {
+      "method": "projected_full",
+      "amplitude": 1,
+      "trials": 96,
+      "eligible": 96,
+      "recovered_all": 0,
+      "common_trials": 88,
+      "common_recovered": 0
+    },
+    {
+      "method": "raw_masked",
+      "amplitude": 1,
+      "trials": 96,
+      "eligible": 88,
+      "recovered_all": 21,
+      "common_trials": 88,
+      "common_recovered": 21
+    },
+    {
+      "method": "projected_masked",
+      "amplitude": 1,
+      "trials": 96,
+      "eligible": 88,
+      "recovered_all": 10,
+      "common_trials": 88,
+      "common_recovered": 10
+    },
+    {
+      "method": "raw_full",
+      "amplitude": 2,
+      "trials": 96,
+      "eligible": 96,
+      "recovered_all": 87,
+      "common_trials": 88,
+      "common_recovered": 85
+    },
+    {
+      "method": "projected_full",
+      "amplitude": 2,
+      "trials": 96,
+      "eligible": 96,
+      "recovered_all": 0,
+      "common_trials": 88,
+      "common_recovered": 0
+    },
+    {
+      "method": "raw_masked",
+      "amplitude": 2,
+      "trials": 96,
+      "eligible": 88,
+      "recovered_all": 85,
+      "common_trials": 88,
+      "common_recovered": 85
+    },
+    {
+      "method": "projected_masked",
+      "amplitude": 2,
+      "trials": 96,
+      "eligible": 88,
+      "recovered_all": 61,
+      "common_trials": 88,
+      "common_recovered": 61
+    },
+    {
+      "method": "raw_full",
+      "amplitude": 4,
+      "trials": 96,
+      "eligible": 96,
+      "recovered_all": 92,
+      "common_trials": 88,
+      "common_recovered": 88
+    },
+    {
+      "method": "projected_full",
+      "amplitude": 4,
+      "trials": 96,
+      "eligible": 96,
+      "recovered_all": 0,
+      "common_trials": 88,
+      "common_recovered": 0
+    },
+    {
+      "method": "raw_masked",
+      "amplitude": 4,
+      "trials": 96,
+      "eligible": 88,
+      "recovered_all": 88,
+      "common_trials": 88,
+      "common_recovered": 88
+    },
+    {
+      "method": "projected_masked",
+      "amplitude": 4,
+      "trials": 96,
+      "eligible": 88,
+      "recovered_all": 86,
+      "common_trials": 88,
+      "common_recovered": 86
+    },
+    {
+      "method": "raw_full",
+      "amplitude": 8,
+      "trials": 96,
+      "eligible": 96,
+      "recovered_all": 92,
+      "common_trials": 88,
+      "common_recovered": 88
+    },
+    {
+      "method": "projected_full",
+      "amplitude": 8,
+      "trials": 96,
+      "eligible": 96,
+      "recovered_all": 0,
+      "common_trials": 88,
+      "common_recovered": 0
+    },
+    {
+      "method": "raw_masked",
+      "amplitude": 8,
+      "trials": 96,
+      "eligible": 88,
+      "recovered_all": 88,
+      "common_trials": 88,
+      "common_recovered": 88
+    },
+    {
+      "method": "projected_masked",
+      "amplitude": 8,
+      "trials": 96,
+      "eligible": 88,
+      "recovered_all": 88,
+      "common_trials": 88,
+      "common_recovered": 88
+    }
+  ],
+  "warning": "Fixed mask is exploratory and optimistic, derived on previously examined field. Field-specific un-injected maxima are not calibrated false-alert thresholds. No real object recovery."
+}

@@ -63,3 +63,7 @@ Run 48737375221 returned 18 metadata rows but no eligible exposures under the pr
 [FT-01 research question](../docs/RESEARCH_QUESTION_FT01.md): ordinary versus stationary-projected matched filtering. On one real ZTF background, 24 injections per amplitude recovered 10,23,24,24 for the ordinary score and 0 at all amplitudes for projection; the competing projected maximum was 1094.88. This negative result motivates time-varying nuisance rejection.
 
 No originality or external-validation claim; independent confirmatory experiments are required.
+
+## FT-02 — stronger exploratory comparison
+
+artifact-aware masking restores projected-filter injection recovery but does not beat the ordinary filter. See [FT-02 protocol](../docs/RESEARCH_FT02.md). Same previously examined data; independent confirmation and originality assessment remain pending.
