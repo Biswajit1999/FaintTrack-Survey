@@ -1,0 +1,10 @@
+'use strict';
+const assert=require('node:assert/strict'),M=require('./models.js');
+assert.ok(Math.abs(M.optics(550,4,2).airyUm-5.368)<1e-9);
+assert.ok(Math.abs(M.lidar(100,100).sigmaMm-14.9896229)<1e-6);
+assert.equal(M.diffractionMTF(0),1);assert.equal(M.diffractionMTF(1),0);
+for(const e of [0,.5,.85])for(const p of [0,.2,.5,.9,1])assert.ok(Math.abs(M.orbit(3,e,p).residual)<1e-9);
+const f=M.motionFrames(6,64,4,2,1,19);assert.ok(M.peakMetric(M.stackFrames(f,64,2),64)>M.peakMetric(M.stackFrames(f,64,0),64));
+assert.ok(Math.abs(M.terrainPredict([[0,2],[1,5],[2,8],[3,11]],1.5,'plane')-6.5)<1e-8);
+assert.equal(M.terrain(17,100,20,.35).test.length,21);
+console.log('Numerical website model checks passed');

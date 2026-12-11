@@ -1,0 +1,39 @@
+name: Interactive website verification
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/index.html'
+      - 'docs/assets/**'
+      - '.github/workflows/website-tests.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  models:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check docs/assets/lab.js
+      - run: node docs/assets/models.test.cjs
+      - run: |
+          python - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          class Parser(HTMLParser):
+              def __init__(self): super().__init__(); self.ids=set(); self.refs=[]
+              def handle_starttag(self,tag,attrs):
+                  a=dict(attrs)
+                  if 'id' in a:
+                      assert a['id'] not in self.ids, a['id']; self.ids.add(a['id'])
+                  if tag in ('script','img','link'):
+                      v=a.get('src',a.get('href',''))
+                      if v and not v.startswith(('https:','http:','#')): self.refs.append(v)
+          p=Parser(); p.feed(Path('docs/index.html').read_text())
+          assert {'simulations','research','evidence','library'}<=p.ids
+          for r in p.refs: assert (Path('docs')/r).is_file(),r
+          print('HTML IDs and local assets verified')
+          PY

@@ -1,0 +1,3 @@
+# Interactive scientific laboratory
+
+Open the GitHub Pages website at https://biswajit1999.github.io/FaintTrack-Survey/. The virtual instruments implement deterministic numerical simulations, not new observational results. All motion is user-controlled (play/pause). No third-party JS dependencies; the evidence catalogue is a dated snapshot with links to original workflows. Models and their equations are separated from real experiments. Run `node docs/assets/models.test.cjs` and `node --check docs/assets/lab.js` for numerical and syntax verification. For local browsing, run `python -m http.server 8000 --directory docs` and open http://localhost:8000. The browser layout is responsive, but automated full visual/browser tests are not yet included.
