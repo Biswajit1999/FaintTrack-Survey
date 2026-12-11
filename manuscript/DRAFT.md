@@ -30,3 +30,6 @@ Archive masks, per-epoch PSFs, photometric scale, correlated noise, trial multip
 
 ## References and availability
 ZTF archive and program interface: https://irsa.ipac.caltech.edu/Missions/ztf.html ; https://irsa.ipac.caltech.edu/docs/program_interface/ztf_api.html . IRSA MOST: https://irsa.ipac.caltech.edu/applications/MOST/instructions.html . JPL Horizons: https://ssd.jpl.nasa.gov/horizons/ . Add a verified peer-reviewed literature review before submission. Source code and tests are versioned in this repository. Record a fixed code tag, archive products, environment and verified figures before manuscript release.
+
+## Executed image-level pilot: documented failure
+The first image-level run ([48733780624](https://github.com/Biswajit1999/FaintTrack-Survey/actions/runs/48733780624)) passed 13 offline tests but produced zero consecutive four-exposure windows under the preselected span rule. No images were downloaded in that attempt. Inspection of the raw archive response showed a dense same-detector sequence of 143 exposures on 2019-05-29, spanning about 126.58 min. The corrected design samples nonconsecutive exposures at approximately uniform time intervals. Any subsequent result must be labeled exploratory because the selection rule was revised after examining metadata, not pixels.

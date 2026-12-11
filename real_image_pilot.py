@@ -16,20 +16,35 @@ from fainttrack import normalize, save_cube, scan, search
 from photometry import wilson_interval
 
 def select_windows(rows, n=4, min_span=.04, max_span=1.5):
+    """Choose temporally spread exposures, not necessarily consecutive records."""
     groups=defaultdict(list)
     for r in rows:
         groups[(r["field"],r["ccdid"],r["qid"],r["filter"])].append(r)
     candidates=[]
     for key, group in groups.items():
         group=sorted(group,key=lambda r:(r["mjd_mid"],r["product_id"]))
+        times=np.array([r["mjd_mid"] for r in group])
         for i in range(len(group)-n+1):
-            sub=group[i:i+n]
-            times=np.array([r["mjd_mid"] for r in sub])
-            span=float(times[-1]-times[0])
-            if min_span<=span<=max_span and np.all(np.diff(times)>1e-6):
-                candidates.append((span,key,sub))
-    candidates.sort(key=lambda x:(x[0],x[1],x[2][0]["product_id"]))
-    return [s for _,_,s in candidates]
+            j=int(np.searchsorted(times,times[i]+max_span,side="right")-1)
+            if j-i<n-1 or times[j]-times[i]<min_span: continue
+            span=float(times[j]-times[i])
+            ids=[i]
+            for k in range(1,n-1):
+                lo=ids[-1]+1; hi=j-(n-1-k)
+                target=times[i]+span*k/(n-1)
+                ids.append(lo+int(np.argmin(np.abs(times[lo:hi+1]-target))))
+            ids.append(j)
+            selected=times[ids]
+            if np.any(np.diff(selected)<=1e-6): continue
+            uneven=float(np.std(np.diff(selected))/span)
+            candidates.append((-span,uneven,key,[group[k] for k in ids]))
+    candidates.sort(key=lambda x:(x[0],x[1],x[2],x[3][0]["product_id"]))
+    result=[]; seen=set()
+    for _,_,_,s in candidates:
+        key=tuple(r["product_id"] for r in s)
+        if key not in seen:
+            result.append(s); seen.add(key)
+    return result
 
 def read_cutout(data):
     with fits.open(io.BytesIO(data),memmap=False) as h:
@@ -118,7 +133,9 @@ def run(out):
                 chosen=(a,ref,records); break
     (out/"download_attempts.json").write_text(json.dumps({"query":query,"metadata_sha256":hashlib.sha256(data).hexdigest(),
         "records":len(rows),"rejected":rejected,"windows":len(windows),"attempts":attempts},indent=2))
-    if chosen is None: raise RuntimeError("No complete difference-image window; see download_attempts.json")
+    if chosen is None:
+        print("IMAGE_WINDOW_FAILURE "+json.dumps({"windows":len(windows),"attempts":attempts}))
+        raise RuntimeError("No complete difference-image window; see download_attempts.json")
     a,w,records=chosen; times=np.array([r["mjd"] for r in records]); span=float(times[-1]-times[0])
     save_cube(out/"real_cube.npz",a,times,w.to_header(),records)
     hits=search(out/"real_cube.npz",out/"search",vmax=6/span,step=2/span,threshold=5,controls=3)
