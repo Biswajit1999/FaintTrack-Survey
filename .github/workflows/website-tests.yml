@@ -33,6 +33,7 @@ jobs:
       - run: |
           python - <<'PY'
           from html.parser import HTMLParser
+          from urllib.parse import urlsplit
           from pathlib import Path
           class Parser(HTMLParser):
               def __init__(self): super().__init__(); self.ids=set(); self.refs=[]
@@ -42,7 +43,7 @@ jobs:
                       assert a['id'] not in self.ids, a['id']; self.ids.add(a['id'])
                   if tag in ('script','img','link'):
                       v=a.get('src',a.get('href',''))
-                      if v and not v.startswith(('https:','http:','#')): self.refs.append(v)
+                      if v and not v.startswith(('https:','http:','#')): self.refs.append(urlsplit(v).path)
           p=Parser(); p.feed(Path('docs/index.html').read_text())
           assert {'simulations','research','evidence','library'}<=p.ids
           for r in p.refs: assert (Path('docs')/r).is_file(),r
