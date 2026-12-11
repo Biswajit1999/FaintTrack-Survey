@@ -117,3 +117,9 @@ artifact-aware masking restores projected-filter injection recovery but does not
 The three training-mask moving selections yielded held-out scores 0.3122, 0.6816 and 0.4540 for fields 535, 728 and 770. The high full-domain scores on fields 728/770 are consistent with artifact domination, not confirmed moving sources. The masked and full-domain maxima may be different tracks. No calibrated false-alert probability or new object.
 
 [Protocol](docs/RESEARCH_FT04.md) · [Executed result](results/ft04_summary.json) · [Workflow](https://github.com/Biswajit1999/FaintTrack-Survey/actions/runs/48851969458)
+
+## FT05 observational experiment
+
+All 48 track/epoch fits executed (12 trial selections, including duplicated full/masked selections). Masked moving fourth-epoch Gaussian RSS reductions were 0.297%, 1.624%, and 0.068% for fields 535, 728, and 770, respectively. Field 728 gained 38.798% additional RSS reduction from signed derivatives, consistent with non-pointlike structure but not proof of an artifact. Field 770 had negative Gaussian amplitude. No confirmed candidate. The negative-to-positive residual ratio is degenerate due to the intercept and is excluded from interpretation. WCS round-trip verifies numerical consistency only, not independent astrometry.
+
+[Protocol](docs/RESEARCH_FT05.md) · [Full result](results/ft05_result.json) · [Execution](https://github.com/Biswajit1999/FaintTrack-Survey/actions/runs/48855899287)
