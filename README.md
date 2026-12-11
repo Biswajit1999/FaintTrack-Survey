@@ -37,3 +37,7 @@ candidates.csv, diagnostics.png, summary.json. Synthetic demo truth is recorded 
 - [Targeted PSF photometry](photometry.py): conditional flux estimation and Wilson confidence intervals.
 
 Run `python benchmark.py` for the synthetic completeness smoke test. The repository does not contain a confirmed object discovery or a survey-calibrated false-positive rate.
+
+## Public-data pilot
+
+[ZTF archive metadata and cadence pilot](docs/ARCHIVE_PILOT.md). This stage verifies metadata access, not detection or discovery.
