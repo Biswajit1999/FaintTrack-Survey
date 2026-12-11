@@ -107,3 +107,7 @@ No originality or external-validation claim; independent confirmatory experiment
 ## FT-02 — stronger exploratory comparison
 
 artifact-aware masking restores projected-filter injection recovery but does not beat the ordinary filter. See [FT-02 protocol](docs/RESEARCH_FT02.md). Same previously examined data; independent confirmation and originality assessment remain pending.
+
+## Frozen external validation
+
+[FT-03 independent field-night protocol](docs/RESEARCH_FT03.md). External data access and verification are tested by the external-transfer workflow. Results are not assumed.

@@ -1,0 +1,48 @@
+name: External ZTF transfer
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/external-transfer.yml'
+permissions:
+  contents: read
+jobs:
+  field_nights:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - run: python -m unittest discover -s tests -v
+      - run: python independent_field_nights.py --out runs/external_fields
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: external-ztf-fields
+          path: runs/external_fields
+          retention-days: 30
+          if-no-files-found: warn
+  known_asteroid:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - run: python -m unittest discover -s tests -v
+      - run: python known_object.py --object Nemesis --start '2018 12 01' --end '2019 03 01' --vmag 12 19 --out runs/nemesis
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nemesis-control
+          path: runs/nemesis
+          retention-days: 30
+          if-no-files-found: warn
