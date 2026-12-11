@@ -5,6 +5,9 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/validation.yml'
+      - 'real_image_pilot.py'
+      - 'ztf_archive.py'
+      - 'tests/test_real_image_pilot.py'
 permissions:
   contents: read
 jobs:
