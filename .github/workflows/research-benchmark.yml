@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/research-benchmark.yml'
+      - 'known_object.py'
+      - 'tests/test_known_object.py'
 permissions:
   contents: read
 jobs:
