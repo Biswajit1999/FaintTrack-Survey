@@ -8,4 +8,4 @@ License: https://creativecommons.org/licenses/by/4.0/ (CC BY 4.0). Display is cr
 
 Original image retrieval: https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Lights_over_La_Silla_%28potw1815a%29.jpg/1920px-Lights_over_La_Silla_%28potw1815a%29.jpg
 
-The previous tiny generated crop is no longer used on the homepage. The photo verification workflow downloads and checks dimensions and hashes; the remote image is used until a verified local copy is available. The scientific browser models use a high-DPI backing store, with explicit model labels and manual play/pause controls.
+The previous tiny generated crop is no longer used on the homepage. The photo verification workflow downloaded and checked dimensions and hashes; the verified local WebP copy is now served directly from the repository. The scientific browser models use a high-DPI backing store, with explicit model labels and manual play/pause controls.

@@ -22,6 +22,7 @@ async function run(){
       const isFaint=await page.locator('#motion').count()===1;
       assert.ok(await page.locator('.hero-panel canvas').count()>0);
       assert.ok(await page.locator('#hero-photo-image').count()===1);
+      const resolution=await page.locator('#hero-photo-image').evaluate(async im=>{await im.decode();return [im.naturalWidth,im.naturalHeight];});assert.ok(resolution[0]>=1600&&resolution[1]>=400,'local hero is high resolution');
       assert.ok(await page.evaluate(()=>[...document.querySelectorAll('canvas')].filter(c=>c.dataset.logicalWidth).every(c=>c.width>=2*Number(c.dataset.logicalWidth))),'high-DPI canvas backing');
       const anim=isFaint?'#hero-play':'#surface-spin';const label=isFaint?'#hero-epoch-status':'#surface-yaw-v';const initial=await page.locator(label).textContent();await page.locator(anim).click();await page.waitForFunction(({label,initial})=>document.querySelector(label).textContent!==initial,{label,initial},{timeout:4000});await page.locator(anim).click();assert.equal(await page.locator(anim).getAttribute('aria-pressed'),'false');
       if(!isFaint){const a=await page.locator('#surface-mean').textContent();await page.locator('#surface-section').evaluate(el=>{el.value='.75';el.dispatchEvent(new Event('input',{bubbles:true}));});assert.notEqual(await page.locator('#surface-mean').textContent(),a);}
