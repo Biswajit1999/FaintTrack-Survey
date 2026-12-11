@@ -37,3 +37,13 @@ jobs:
           for r in p.refs: assert (Path('docs')/r).is_file(),r
           print('HTML IDs and local assets verified')
           PY
+      - run: npm install --no-save --no-package-lock playwright@1.56.1
+      - run: npx playwright install --with-deps chromium
+      - run: node docs/assets/browser.test.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: website-browser-previews
+          path: website-*.png
+          retention-days: 14
+          if-no-files-found: warn
