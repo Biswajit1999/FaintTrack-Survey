@@ -1,0 +1,62 @@
+{
+  "evidence": "REAL_DIFFERENCE_IMAGE_EXPLORATORY",
+  "run_id": 48734634014,
+  "source_commit": "e18a92182611a39a441b182dea69d419c670371a",
+  "epochs": 4,
+  "baseline_days": 0.08790510008111596,
+  "shape": [
+    4,
+    100,
+    99
+  ],
+  "common_finite_fraction": 0.99,
+  "unreviewed_candidates": 4,
+  "injections": [
+    {
+      "peak_amplitude_normalized": 0,
+      "matches": 0,
+      "trials": 8,
+      "nominal_wilson95": [
+        0,
+        0.32440756488388023
+      ]
+    },
+    {
+      "peak_amplitude_normalized": 1,
+      "matches": 0,
+      "trials": 8,
+      "nominal_wilson95": [
+        0,
+        0.32440756488388023
+      ]
+    },
+    {
+      "peak_amplitude_normalized": 2,
+      "matches": 5,
+      "trials": 8,
+      "nominal_wilson95": [
+        0.30574239460262737,
+        0.8631557141764026
+      ]
+    },
+    {
+      "peak_amplitude_normalized": 4,
+      "matches": 8,
+      "trials": 8,
+      "nominal_wilson95": [
+        0.6755924351161198,
+        1
+      ]
+    },
+    {
+      "peak_amplitude_normalized": 8,
+      "matches": 8,
+      "trials": 8,
+      "nominal_wilson95": [
+        0.6755924351161198,
+        1
+      ]
+    }
+  ],
+  "warning": "Same field and positions reused. Nominal Wilson intervals ignore correlations. No archive mask interpretation, validated astrometry, catalog crossmatch or confirmed discovery."
+}

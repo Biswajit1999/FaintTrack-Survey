@@ -35,3 +35,16 @@ ZTF archive and program interface: https://irsa.ipac.caltech.edu/Missions/ztf.ht
 The first image-level run ([48733780624](https://github.com/Biswajit1999/FaintTrack-Survey/actions/runs/48733780624)) passed 13 offline tests but produced zero consecutive four-exposure windows under the preselected span rule. No images were downloaded in that attempt. Inspection of the raw archive response showed a dense same-detector sequence of 143 exposures on 2019-05-29, spanning about 126.58 min. The corrected design samples nonconsecutive exposures at approximately uniform time intervals. Any subsequent result must be labeled exploratory because the selection rule was revised after examining metadata, not pixels.
 
 The first known-asteroid execution ([48734222983](https://github.com/Biswajit1999/FaintTrack-Survey/actions/runs/48734222983)) passed 15 offline tests but failed at MOST table parsing: the delivered columns were ra_obj, dec_obj and obsjd rather than the display-table columns ra_obs, dec_obs and mjd_obs. The parser now accepts both explicit schemas and records the source time column without claiming verified mid-exposure timing. No asteroid recovery was measured in the failed attempt.
+
+## Executed real-image and injection-recovery pilot
+The corrected cadence experiment succeeded ([run 48734634014](https://github.com/Biswajit1999/FaintTrack-Survey/actions/runs/48734634014)), including 16 passing offline tests. Four real r-band ZTF difference images were registered over 0.0879051 d (126.58 min); the resulting 4×100×99 pixel cube had a common finite-pixel fraction of 0.99. The blind exploratory grid produced four unreviewed tracks. These are not known or new objects until independently evaluated.
+
+| Injected normalized peak | Recovered / 8 | Fraction |
+|---:|---:|---:|
+| 0 | 0 | 0.000 |
+| 1 | 0 | 0.000 |
+| 2 | 5 | 0.625 |
+| 4 | 8 | 1.000 |
+| 8 | 8 | 1.000 |
+
+This measures recovery of artificial Gaussian motion on one registered real background, not detector-level survey completeness. The same eight locations are reused across amplitudes; nominal binomial intervals are descriptive and neglect dependence. The zero-injection matches are local control matches, not a global false-alarm rate. Candidate tracks remain unreviewed. Machine-readable evidence: results/ztf_image_pilot.json. The run artifact retains acquisition checksums and figures. The earlier failed experiment is preserved for audit.
