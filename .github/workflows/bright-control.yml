@@ -1,0 +1,29 @@
+name: Brighter asteroid positive control
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/bright-control.yml'
+permissions:
+  contents: read
+jobs:
+  experiment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - run: python -m unittest discover -s tests -v
+      - run: python known_object.py --object Ganymed --start '2019 05 01' --end '2019 06 30' --vmag 15 19 --out runs/bright_control
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bright-control
+          path: runs/bright_control
+          retention-days: 14
+          if-no-files-found: warn
