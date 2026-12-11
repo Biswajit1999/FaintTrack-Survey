@@ -1,0 +1,3 @@
+path,mjd,source_url
+cutouts/epoch01.fits,60000.0,REPLACE_WITH_ARCHIVE_PRODUCT_URL
+cutouts/epoch02.fits,60000.1,REPLACE_WITH_ARCHIVE_PRODUCT_URL

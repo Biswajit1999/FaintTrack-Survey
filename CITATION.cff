@@ -1,0 +1,7 @@
+cff-version: 1.2.0
+message: 'Cite after author review; this is a development draft.'
+title: FaintTrack Survey
+version: 0.1.0
+authors:
+  - family-names: Jana
+    given-names: Biswajit

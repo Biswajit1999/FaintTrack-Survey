@@ -1,0 +1,13 @@
+# Preregistered protocol (draft)
+Hypothesis: on short-baseline, same-band difference images, coherent motion stacking can recover sources below single-epoch detection thresholds. The technique itself is established; novelty is not assumed.
+1. Freeze sky footprint, time range, exposure cuts, PSF model, velocity grid and threshold before examining held-out data. Keep a blind validation field and known-object ephemerides.
+2. Use known minor planets spanning magnitude and rate; compare predicted versus measured astrometry and recovery. Record failures, not just successes.
+3. Inject PSF-shaped sources into real images across flux, rate, direction, background, masks and position; include zero-injection controls. The bundled benchmark is only a synthetic smoke test. Estimate binomial confidence intervals and empirical false detections per square degree per trial family.
+4. Compare against single-epoch linking and conventional shift-and-stack with identical data. Potential research contribution: uncertainty-aware weighting and mask-aware selection functions, evaluated at matched false-positive rate. This is a proposed extension, not implemented.
+5. Inspect per-epoch stamps, image subtraction residuals, diffraction spikes, hot pixels, stationary sources and edges. Require independent nights and consistent motion; obtain astrometric uncertainties and orbit fit with a vetted package. Crossmatch MPC and topocentric Horizons predictions, including time and rate. No-match does not establish discovery.
+6. Document dataset IDs, checksums, software versions, random seeds, exact parameters and candidate decisions. Preserve rejected candidates. Independent review before MPC contact; follow current MPC reporting requirements. Do not call an object a dwarf planet without physical and dynamical evidence.
+7. Paper outline: motivation and literature; data; methods; calibration and completeness; results including null results; limitations; reproducibility; author contributions and AI disclosure. No results or claims until measurements exist.
+## Equations
+x_i=x_0+v_x(t_i-t_0), y_i=y_0+v_y(t_i-t_0). For independent calibrated noise, an optimal matched-filter statistic is sum(P_i D_i / variance_i) / sqrt(sum(P_i^2 / variance_i)). The current code instead uses robust frame scaling, interpolated coaddition and Gaussian filtering; empirical score normalization is not a formal likelihood. Trial multiplicity and correlated pixels invalidate naive 5-sigma interpretation. Grid spacing should limit maximum endpoint displacement to a fraction of PSF FWHM. For a grid step delta_v per axis, worst offset is delta_v/sqrt(2) times baseline.
+## Research log template
+Date | dataset/product IDs | commit | parameters | observations | failures | decision | reviewer.
