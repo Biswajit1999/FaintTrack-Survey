@@ -1,0 +1,28 @@
+name: FT05 observational experiment
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'track_morphology.py'
+      - '.github/workflows/ft05-experiment.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  experiment:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install numpy==2.2.6 scipy==1.15.3 astropy==7.1.1
+      - run: python docs/assets/verify_observations.py
+      - run: python track_morphology.py --out ft05_result.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ft05-result
+          path: ft05_result.json
+          retention-days: 30
