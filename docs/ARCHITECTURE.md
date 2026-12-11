@@ -1,6 +1,6 @@
 # Analysis architecture
 
-![Workflow](figures/workflow.svg)
+![Workflow](figures/workflow.png)
 
 | Stage | Inputs | Outputs | Failure modes |
 |---|---|---|---|

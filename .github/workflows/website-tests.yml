@@ -17,23 +17,15 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Render existing artwork as PNG
+      - name: Verify raster artwork
         run: |
-          python -m pip install CairoSVG==2.8.2
           python - <<'PY'
-          import base64
           from pathlib import Path
-          import cairosvg
           for name in ('cover','workflow'):
-              src=Path('docs/figures')/(name+'.svg')
-              if not src.exists(): continue
-              png=cairosvg.svg2png(url=str(src),scale=1.0)
-              out=Path('docs/figures')/(name+'.png')
-              out.write_bytes(png)
-              payload=base64.b64encode(png).decode('ascii')
-              for i in range(0,len(payload),2048):
-                  print('RASTER_'+name+' '+str(i//2048)+' '+payload[i:i+2048])
-              print('RASTER_DONE_'+name+' '+str(len(payload)))
+              assert (Path('docs/figures')/(name+'.png')).read_bytes().startswith(bytes.fromhex('89504e470d0a1a0a'))
+          for path in (Path('README.md'),Path('docs/index.html')):
+              assert '.svg' not in path.read_text(),path
+          print('PNG display assets verified')
           PY
       - run: node --check docs/assets/lab.js
       - run: node docs/assets/models.test.cjs

@@ -3,7 +3,7 @@ const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
 const http=require('node:http'),fs=require('node:fs'),path=require('node:path');
 const root=path.resolve(__dirname,'..');
-const mime={'.html':'text/html','.js':'application/javascript','.css':'text/css','.svg':'image/svg+xml'};
+const mime={'.html':'text/html','.js':'application/javascript','.css':'text/css','.png':'image/png'};
 async function run(){
   const server=http.createServer((req,res)=>{
     const url=new URL(req.url,'http://localhost');

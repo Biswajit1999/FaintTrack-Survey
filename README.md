@@ -1,12 +1,12 @@
 # FaintTrack Survey
 
-![FaintTrack Survey — archival astronomy and motion detection](docs/figures/cover.svg)
+![FaintTrack Survey — archival astronomy and motion detection](docs/figures/cover.png)
 
 **Research lead: Biswajit Jana** · Computational astrophysics · Public observational data · AI-assisted development and drafting.
 
 FaintTrack is a reproducible research framework for finding and vetting faint moving Solar System sources in time-resolved astronomical difference images. It is not an automated discovery announcement service. A bright score, unrecognized source or unmatched candidate does not establish a new object.
 
-[![Scientific verification](https://github.com/Biswajit1999/FaintTrack-Survey/actions/workflows/tests.yml/badge.svg)](https://github.com/Biswajit1999/FaintTrack-Survey/actions/workflows/tests.yml)
+[Scientific verification status](https://github.com/Biswajit1999/FaintTrack-Survey/actions/workflows/tests.yml)
 
 ## Scientific questions
 - Can coherent motion alignment recover a signal below the single-frame detection threshold?
@@ -35,7 +35,7 @@ $$\hat F=\frac{\sum p_{ij}d_{ij}/v_{ij}}{\sum p_{ij}^2/v_{ij}},\qquad \sigma_F=(
 The current search uses robustly normalized interpolated coadds and Gaussian filtering instead of this formal likelihood. Scores are rankings, not calibrated Gaussian significance. Read the [mathematical foundations](docs/MATHEMATICAL_FOUNDATIONS.md) for derivations, velocity-grid design, covariance, astrometry and statistical limitations.
 
 ## Pipeline architecture
-![Workflow](docs/figures/workflow.svg)
+![Workflow](docs/figures/workflow.png)
 
 | Module | Responsibility |
 |---|---|
