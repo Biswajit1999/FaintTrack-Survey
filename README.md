@@ -41,3 +41,7 @@ Run `python benchmark.py` for the synthetic completeness smoke test. The reposit
 ## Public-data pilot
 
 [ZTF archive metadata and cadence pilot](docs/ARCHIVE_PILOT.md). This stage verifies metadata access, not detection or discovery.
+
+## Independent measurement checks
+
+[Image-level validation protocol](docs/IMAGE_VALIDATION.md): real difference cutouts and exploratory injection/recovery, with explicit discovery gates.
