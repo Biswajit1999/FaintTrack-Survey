@@ -90,3 +90,6 @@ IRSA ZTF: https://irsa.ipac.caltech.edu/Missions/ztf.html ; NOIRLab: https://ast
 
 ### Known-object diagnostic outcome
 Eight Masci observations were scored; **0/8 met the detection criterion**. The predicted V magnitudes were 22.76–23.16. [Verified run](https://github.com/Biswajit1999/FaintTrack-Survey/actions/runs/48734872215) · [Per-night results](results/masci_known_object.csv). A separately predeclared brighter-control experiment is provided in [known-object protocol](docs/KNOWN_OBJECT.md).
+
+### Latest verification
+[19/19 tests passed](https://github.com/Biswajit1999/FaintTrack-Survey/actions/runs/48737375187). The Ganymed brighter-control query returned 18 metadata rows but no eligible exposure; no recovery measurement was made. [Recorded outcome](results/ganymed_control.json).

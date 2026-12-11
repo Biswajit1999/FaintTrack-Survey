@@ -1,0 +1,14 @@
+{
+  "evidence": "KNOWN_OBJECT_CONTROL_NO_ELIGIBLE_METADATA",
+  "run_id": 48737375221,
+  "target": "Ganymed",
+  "predicted_vmag_range": [
+    15,
+    19
+  ],
+  "metadata_rows": 18,
+  "selected_nights": 0,
+  "scored_nights": 0,
+  "metadata_sha256": "5ea3ba16bbcec0ada19e2fdb1f9654031cffb96a8485be2b4e5c70add649263e",
+  "interpretation": "No eligible exposures under the predeclared selection criteria; no image-level recovery test occurred."
+}

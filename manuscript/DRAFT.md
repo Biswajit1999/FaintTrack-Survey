@@ -54,3 +54,6 @@ Inspection of the actual run 48734634014 artifact found all four candidate traje
 
 ## Known-object diagnostic: negative recovery result
 The second attempt of run 48734872215 returned 34 metadata rows; eight distinct dates were scored, with zero passing the predeclared criterion. Predicted V magnitude ranged from 22.76 to 23.16 and the maximum target score was 2.4294. This is a negative result, not a successful positive-control recovery. The separate brighter-target design is motivated by predicted apparent brightness and keeps the criterion unchanged. See results/masci_known_object.csv and .json.
+
+### Brighter-control follow-up
+Run 48737375221 returned 18 metadata rows but no eligible exposures under the predeclared magnitude/selection criteria; no images were scored. This is a target-selection failure, not a measured detection fraction. The 19-test software verification completed successfully in run 48737375187. A magnitude-qualified known-object recovery remains required.
