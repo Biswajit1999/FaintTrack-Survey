@@ -67,3 +67,12 @@ No originality or external-validation claim; independent confirmatory experiment
 ## FT-02 — stronger exploratory comparison
 
 artifact-aware masking restores projected-filter injection recovery but does not beat the ordinary filter. See [FT-02 protocol](../docs/RESEARCH_FT02.md). Same previously examined data; independent confirmation and originality assessment remain pending.
+
+## Related work and methodological comparison (2026-12-17)
+
+- Heinze, A., Metchev, S. & Trollo, J. (2015), *Digital Tracking Observations Can Discover Asteroids Ten Times Fainter than Conventional Searches*, AJ 150, 125. [Preprint](https://arxiv.org/abs/1508.01599). Motion-aligned stacking is established; compare recovery at matched trial volume and empirical false-alert rate rather than claiming novelty from stacking alone.
+- Masci, F. J., et al. (2019), *The Zwicky Transient Facility: Data Processing, Products, and Archive*, PASP 131, 018003. [DOI](https://doi.org/10.1088/1538-3873/aae8ac). Defines the survey processing context and native moving-object pipeline; our cutout experiments are not a substitute for its quality controls or independent orbit linkage.
+- Zackay, B., Ofek, E. O. & Gal-Yam, A. (2016), *Proper Image Subtraction—Optimal Transient Detection, Photometry, and Hypothesis Testing*, ApJ 830, 27. [DOI](https://doi.org/10.3847/0004-637X/830/1/27). Provides a statistical reference under explicit noise, sampling and registration assumptions. Our empirical filtered-stack ranking is not the same statistic and must not be interpreted as calibrated significance.
+- *TRANSLIENT: Detecting Transients Resulting from Point-source Motion or Astrometric Errors* (2024), AJ. [DOI](https://doi.org/10.3847/1538-3881/ad408d), [preprint](https://arxiv.org/abs/2403.09771). Motivates competing point-source and astrometric-residual models; derivative fitting in FT05 is not a validated implementation of TRANSLIENT. Compare methods on held-out fields with known-object and artifact controls.
+
+Search terms: asteroid digital tracking, ZTF pipeline, proper image subtraction, TRANSLIENT astrometric errors. Publication records and abstracts screened; no exhaustive review or originality claim. AI-assisted literature annotation. No additional observations or computations are reported here.
